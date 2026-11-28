@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -8,38 +9,39 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: {
-    // SEO FÓKUSZ: Márkanév + Kulcsszavak az elején a Google rangsoroláshoz
-    default: "Vászonképek és egyedi vászonkép készítés | Modern faliképek | Dolce Home", 
-    template: "%s | Dolce Home",
-  },
-  description:
-  "Prémium vászonképek és egyedi vászonkép készítés saját fotóból. Modern faldekoráció, több méretben, gyors gyártással és országos szállítással.",
-  keywords: [
-    "vászonkép", 
-    "vászonképek",
-    "egyedi vászonkép", 
-    "vászonkép saját fotóból", 
-    "vászonkép rendelés",
-    "faldekoráció", 
-    "lakberendezés", 
-    "Dolce Home"
-  ],
+  metadataBase: new URL("https://www.dolce-home.hu"),
+
+ title: {
+  default: "Akciós vászonképek és egyedi vászonképek | Dolce Home",
+  template: "%s | Dolce Home",
+},
+
+description:
+  "Prémium akciós vászonképek készletről és egyedi vászonkép készítés saját fotóból. Modern faliképek, magyar gyártás és gyors országos szállítás.",
+  applicationName: "Dolce Home",
   authors: [{ name: "Dolce Home" }],
   creator: "Dolce Home",
-  // KRITIKUS: A metadataBase és az URL-ek már a www-s verzióra mutatnak a 301-es hiba elkerülése végett
-  metadataBase: new URL("https://www.dolce-home.hu"), 
+  publisher: "Dolce Home",
+
   openGraph: {
     title: "Vászonképek és egyedi vászonkép készítés | Dolce Home",
-    description: "Készíttess prémium vászonképet saját fotóidból! Gyors gyártás, országos szállítás.",
-    url: "https://www.dolce-home.hu", 
+    description:
+      "Prémium vászonképek, modern faliképek és egyedi vászonképek saját fotóból, többféle méretben.",
     siteName: "Dolce Home",
     locale: "hu_HU",
     type: "website",
   },
+
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -50,16 +52,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="hu">
-      <head>
-        {/* LCP Optimalizálás: A hős (hero) háttérkép előtöltése a gyorsabb betöltésért */}
-        <link 
-          rel="preload" 
-          as="image" 
-          href="/dolce-home-vaszonkepek-modern-nappali.webp.webp" 
-          type="image/webp"
-          fetchPriority="high"
-        />
-      </head>
       <body className="antialiased font-sans">
         {children}
       </body>

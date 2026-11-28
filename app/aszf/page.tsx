@@ -13,7 +13,6 @@ export default function ASZFPage() {
           
           <header className="border-b pb-8">
             <h1 className="text-4xl font-black uppercase tracking-tighter italic mb-4">Általános Szerződési Feltételek</h1>
-            <h3>HAMAROSAN!</h3>
             <p className="text-sm text-gray-400 font-medium">Utoljára frissítve: 2026. 05. 01.</p>
           </header>
 

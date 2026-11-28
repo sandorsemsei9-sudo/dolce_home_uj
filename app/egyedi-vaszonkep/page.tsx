@@ -10,6 +10,7 @@ import { useCartStore } from "../store/useCartStore";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import dynamic from 'next/dynamic';
+import Link from "next/link";
 
 const CustomCanvasViewer = dynamic<any>(() => import("../components/3d/CumstomCanvasPoster"), { 
   ssr: false,
@@ -54,11 +55,16 @@ const faqItems = [
   },
   {
     question: "Milyen anyagokat használtok a készítés során?",
-    answer: "380g/m² súlyú, prémium minőségű, finom textúrájú művészvászonra nyomtatunk UV-álló festékekkel, amit kézzel feszítünk rá a masszív, szárított fenyőfa vakrámára."
+    answer: "360g/m² súlyú, prémium minőségű, finom textúrájú művészvászonra nyomtatunk UV-álló festékekkel, amit kézzel feszítünk rá a masszív, szárított fenyőfa vakrámára."
   },
   {
     question: "Hogyan tudom megnézni a képet 3D-ben?",
     answer: "A kép feltöltése és megvágása után a 3D gombra kattintva interaktív modellként forgathatod a képedet, így pontosan látod a keret vastagságát és a választott méretarányokat."
+  },
+    {
+    question: "Alkalmas az egyedi vászonkép ajándéknak?",
+    answer:
+      "Igen, a saját fotóból készült vászonkép személyes ajándék lehet születésnapra, évfordulóra, esküvőre, karácsonyra vagy anyák napjára. Családi fotók, esküvői képek és közös emlékek megörökítésére is kiváló választás."
   }
 ];
 
@@ -376,7 +382,7 @@ export default function EgyediVaszonkepPage() {
               <div className="bg-white/60 p-5 rounded-3xl border border-[#dccfc5]/60">
                 <h2 className="text-xs font-black uppercase tracking-widest text-[#d17d58] mb-2">Prémium Minőség</h2>
                 <p className="text-xs leading-relaxed text-[#5e4d45]">
-                  380g-os finom szövésű művészvászonra nyomtatjuk, melyet kézzel feszítünk tartós, szárított fenyőfa vakrámára.
+                  360g-os finom szövésű művészvászonra nyomtatjuk, melyet kézzel feszítünk tartós, szárított fenyőfa vakrámára.
                 </p>
               </div>
               <div className="bg-white/60 p-5 rounded-3xl border border-[#dccfc5]/60">
@@ -396,9 +402,25 @@ export default function EgyediVaszonkepPage() {
 
           {/* VEZÉRLŐK */}
           <div className="order-1 lg:order-2 rounded-[35px] border border-[#dccfc5] bg-white p-6 md:p-8 shadow-xl w-full">
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#2a211d] mb-8 leading-tight">
-              Készíts egyedi vászonképet <span className="text-[#d17d58] italic font-normal">saját fotódból</span>
-            </h1>
+
+<h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#2a211d] mb-4 leading-tight">
+  Egyedi vászonkép készítés{" "}
+  <span className="text-[#d17d58] italic font-normal">
+    saját fotóból
+  </span>
+</h1>
+
+<p className="mb-4 text-sm leading-7 text-[#7a675d]">
+  Készíts személyre szabott vászonképet kedvenc
+  fényképedből online tervezőnk segítségével.
+  Válassz méretet és formátumot, töltsd fel a fotód,
+  és tekintsd meg vászonképedet interaktív 3D előnézetben.
+</p>
+
+<p className="mb-8 text-sm font-bold text-[#d17d58]">
+  Egyedi vászonképek már 5 990 Ft-tól
+</p>
+
             
             <div className="space-y-7">
               {/* 1. FORMÁTUM */}
@@ -509,7 +531,7 @@ export default function EgyediVaszonkepPage() {
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm text-xs">💎</div>
                 <div>
                   <p className="text-xs font-bold text-[#2a211d]">Prémium minőség</p>
-                  <p className="text-[11px] text-[#7a675d]">380 g-os művészvászon</p>
+                  <p className="text-[11px] text-[#7a675d]">360 g-os művészvászon</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -531,40 +553,65 @@ export default function EgyediVaszonkepPage() {
           </div>
         </div>
 
-        {/* GYAKRAN ISMÉTELT KÉRDÉSEK SZEKCIÓ */}
-        <div className="mt-20 pt-12 border-t border-[#dccfc5]/60 max-w-4xl mx-auto">
-          <h3 className="text-2xl md:text-3xl font-extrabold text-[#2a211d] mb-8 text-center md:text-left tracking-tight">
-            Gyakran ismételt kérdések
+
+{/* GYAKRAN ISMÉTELT KÉRDÉSEK SZEKCIÓ */}
+
+<section className="mt-20 pt-12 border-t border-[#dccfc5]/60 max-w-4xl mx-auto">
+
+  <h2 className="text-2xl md:text-3xl font-extrabold text-[#2a211d] mb-8 text-center md:text-left tracking-tight">
+    Gyakran ismételt kérdések az egyedi vászonképekről
+  </h2>
+
+  <div className="space-y-4">
+
+    {faqItems.map((item, index) => {
+      const isOpen = openFaqIndex === index;
+
+      return (
+        <div
+          key={index}
+          className="bg-white border border-[#dccfc5] rounded-2xl overflow-hidden transition-all duration-300 shadow-sm"
+        >
+
+          <h3>
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={`faq-answer-${index}`}
+              onClick={() =>
+                setOpenFaqIndex(isOpen ? null : index)
+              }
+              className="w-full flex items-center justify-between p-6 text-left font-bold text-[#2a211d] hover:text-[#d17d58] transition-colors"
+            >
+              <span>{item.question}</span>
+
+              <span
+                aria-hidden="true"
+                className={`transform transition-transform duration-300 text-xl font-normal text-[#d17d58] ${
+                  isOpen ? "rotate-45" : ""
+                }`}
+              >
+                +
+              </span>
+            </button>
           </h3>
-          
-          <div className="space-y-4">
-            {faqItems.map((item, index) => {
-              const isOpen = openFaqIndex === index;
-              return (
-                <div 
-                  key={index} 
-                  className="bg-white border border-[#dccfc5] rounded-2xl overflow-hidden transition-all duration-300 shadow-sm"
-                >
-                  <button
-                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                    className="w-full flex items-center justify-between p-6 text-left font-bold text-[#2a211d] hover:text-[#d17d58] transition-colors"
-                  >
-                    <span>{item.question}</span>
-                    <span className={`transform transition-transform duration-300 text-xl font-normal text-[#d17d58] ${isOpen ? "rotate-45" : ""}`}>
-                      +
-                    </span>
-                  </button>
-                  
-                  {isOpen && (
-                    <div className="px-6 pb-6 text-sm text-[#7a665c] leading-relaxed border-t border-[#f8f3ef] pt-4">
-                      {item.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+
+          <div
+            id={`faq-answer-${index}`}
+            hidden={!isOpen}
+            className="px-6 pb-6 text-sm text-[#7a665c] leading-relaxed border-t border-[#f8f3ef] pt-4"
+          >
+            {item.answer}
           </div>
+
         </div>
+      );
+    })}
+
+  </div>
+
+</section>
+
 
       </section>
 

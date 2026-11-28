@@ -1,73 +1,66 @@
-// app/egyedi-vaszonkep/layout.tsx
 
 import type { Metadata } from "next";
 
+const BASE_URL = "https://www.dolce-home.hu";
+const PAGE_URL = `${BASE_URL}/egyedi-vaszonkep`;
+
+const TITLE =
+  "Egyedi vászonkép készítés saját fotóból";
+
+const DESCRIPTION =
+  "Egyedi vászonkép készítés saját fotóból, már 5 990 Ft-tól. Online tervező, 3D előnézet, prémium művészvászon és magyar gyártás.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.dolce-home.hu"),
+  title: TITLE,
 
-  title:
-    "Egyedi Vászonkép Saját Fotóból | Online Tervező | Dolce Home",
-
-  description:
-    "Készíts egyedi vászonképet saját fotódból online! Töltsd fel a képed, válassz méretet és formátumot, vágd méretre, majd nézd meg 3D-ben. Prémium művészvászon és gyors szállítás.",
+  description: DESCRIPTION,
 
   alternates: {
-    canonical:
-      "https://www.dolce-home.hu/egyedi-vaszonkep",
+    canonical: PAGE_URL,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 
   openGraph: {
-    title:
-      "Egyedi Vászonkép Saját Fotóból | Dolce Home",
-
-    description:
-      "Töltsd fel a fotód, válassz méretet, és tervezd meg saját vászonképedet online.",
-
-    url:
-      "https://www.dolce-home.hu/egyedi-vaszonkep",
-
+    title: `${TITLE} | Dolce Home`,
+    description: DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Dolce Home",
-
     locale: "hu_HU",
-
     type: "website",
-
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt:
-          "Dolce Home egyedi vászonkép saját fotóból",
-      },
-    ],
   },
 };
 
+// TERMÉK STRUKTURÁLT ADATOK
 
-const jsonLd = {
+const productJsonLd = {
   "@context": "https://schema.org",
-
   "@type": "Product",
 
-  "@id":
-    "https://www.dolce-home.hu/egyedi-vaszonkep#product",
+  "@id": `${PAGE_URL}#product`,
 
-  name:
-    "Egyedi Vászonkép Saját Fotóból",
+  name: "Egyedi vászonkép saját fotóból – 30x40 cm",
 
   description:
-    "Egyedi vászonkép készítés saját fotóból online tervezővel. Töltsd fel a fényképed, válassz méretet és formátumot, vágd méretre, majd tekintsd meg a vászonképet 3D előnézetben.",
+    "Egyedi vászonkép készítés saját fényképből, online tervezővel és interaktív 3D előnézettel. Prémium, 380 g/m² művészvászon, szárított fenyőfa vakráma és magyar gyártás.",
 
   image: [
-    "https://www.dolce-home.hu/images/mockup.webp",
+    `${BASE_URL}/images/mockup.webp`,
   ],
 
-  url:
-    "https://www.dolce-home.hu/egyedi-vaszonkep",
+  url: PAGE_URL,
 
-  sku:
-    "DH-EGYEDI-VASZONKEP-30X40",
+  sku: "DH-EGYEDI-VASZONKEP-30X40",
 
   brand: {
     "@type": "Brand",
@@ -75,108 +68,55 @@ const jsonLd = {
   },
 
   material:
-    "Prémium művészvászon és fenyőfa vakráma",
+    "380 g/m² művészvászon és fenyőfa vakráma",
 
-  size:
-    "30x40 cm",
+  size: "30x40 cm",
+
+  category:
+    "Egyedi vászonképek és fényképes faldekoráció",
 
   offers: {
     "@type": "Offer",
 
-    url:
-      "https://www.dolce-home.hu/egyedi-vaszonkep",
+    url: PAGE_URL,
 
-    price:
-      7490,
+    price: 7490,
 
-    priceCurrency:
-      "HUF",
+    priceCurrency: "HUF",
 
-    availability:
-      "https://schema.org/InStock",
+    availability: "https://schema.org/InStock",
 
-    itemCondition:
-      "https://schema.org/NewCondition",
+    itemCondition: "https://schema.org/NewCondition",
 
-    shippingDetails: {
-      "@type":
-        "OfferShippingDetails",
-
-      shippingRate: {
-        "@type":
-          "MonetaryAmount",
-
-        value:
-          1990,
-
-        currency:
-          "HUF",
-      },
-
-      shippingDestination: {
-        "@type":
-          "DefinedRegion",
-
-        addressCountry:
-          "HU",
-      },
-
-      deliveryTime: {
-        "@type":
-          "ShippingDeliveryTime",
-
-        handlingTime: {
-          "@type":
-            "QuantitativeValue",
-
-          minValue:
-            1,
-
-          maxValue:
-            2,
-
-          unitCode:
-            "DAY",
-        },
-
-        transitTime: {
-          "@type":
-            "QuantitativeValue",
-
-          minValue:
-            1,
-
-          maxValue:
-            3,
-
-          unitCode:
-            "DAY",
-        },
-      },
-    },
-
-    hasMerchantReturnPolicy: {
-      "@type":
-        "MerchantReturnPolicy",
-
-      applicableCountry:
-        "HU",
-
-      returnPolicyCategory:
-        "https://schema.org/MerchantReturnFiniteReturnWindow",
-
-      merchantReturnDays:
-        14,
-
-      returnMethod:
-        "https://schema.org/ReturnByMail",
-
-      returnFees:
-        "https://schema.org/ReturnShippingFees",
+    seller: {
+      "@type": "Organization",
+      name: "Dolce Home",
+      url: BASE_URL,
     },
   },
 };
 
+// MORZSAMENÜ STRUKTURÁLT ADATOK
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Főoldal",
+      item: BASE_URL,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Egyedi vászonkép készítés",
+      item: PAGE_URL,
+    },
+  ],
+};
 
 export default function EgyediLayout({
   children,
@@ -189,11 +129,17 @@ export default function EgyediLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            jsonLd
-          ).replace(
-            /</g,
-            "\\u003c"
-          ),
+            productJsonLd
+          ).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd
+          ).replace(/</g, "\\u003c"),
         }}
       />
 

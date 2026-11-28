@@ -62,7 +62,7 @@ export default function VisszakuldesPage() {
                   <div className="w-10 h-10 shrink-0 bg-[#1a1a1a] text-white rounded-full flex items-center justify-center font-black italic">2</div>
                   <div>
                     <h4 className="font-bold text-black uppercase tracking-tight">Írj nekünk e-mailt</h4>
-                    <p className="text-sm text-gray-500 font-medium text-black">info@webshopod.hu</p>
+                    <p className="text-sm text-gray-500 font-medium text-black">dolce.home.hungary@gmail.com</p>
                     <p className="text-sm text-gray-500 mt-1">Küldd el a rendelésszámodat és a fotókat. 24 órán belül válaszolunk!</p>
                   </div>
                 </div>

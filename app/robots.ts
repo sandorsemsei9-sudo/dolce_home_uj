@@ -1,19 +1,18 @@
-// app/robots.ts
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
+      userAgent: "*",
+      allow: "/",
       disallow: [
-        '/admin',
-        '/admin/*',
-        '/kosar',
-        '/penztar',
-        '/penztar/*',
+        "/admin",
+        "/admin/*",
+        "/kosar",
+        "/penztar",
+        "/penztar/*",
       ],
     },
-    sitemap: 'https://dolce-home.hu/sitemap.xml',
-  }
+    sitemap: "https://www.dolce-home.hu/sitemap.xml",
+  };
 }

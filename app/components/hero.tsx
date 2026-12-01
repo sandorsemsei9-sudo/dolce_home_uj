@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -19,6 +18,7 @@ import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
 const BASE_URL = "https://www.dolce-home.hu";
+const CHRISTMAS_COUPON = "KARACSONY15";
 
 type HeroProps = {
   products: Product[];
@@ -69,7 +69,7 @@ function getImageUrl(image?: string): string | undefined {
   }
 }
 
-// SEO-BARÁT TERMÉKNÉV A KÉPEKHEZ
+// SEO-BARÁT TERMÉKNÉV
 
 function getProductTitle(name: string) {
   return /vászonkép/i.test(name)
@@ -87,6 +87,23 @@ export default function Hero({
   });
 
   const [isPressed, setIsPressed] = useState(false);
+
+  const [copyStatus, setCopyStatus] = useState<
+    "idle" | "copied" | "error"
+  >("idle");
+
+  // KUPONKÓD MÁSOLÁSA
+
+  const copyCoupon = async () => {
+    try {
+      await navigator.clipboard.writeText(CHRISTMAS_COUPON);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("error");
+    }
+  };
+
+  // 3D EFFEKTUS
 
   const handleMouseMove = (
     e: React.MouseEvent<HTMLDivElement>
@@ -259,42 +276,116 @@ export default function Hero({
         className="absolute inset-0 z-10 bg-gradient-to-r from-[#f8f3ef]/95 via-[#f8f3ef]/80 to-transparent"
       />
 
-      <div className="relative z-20 mx-auto flex flex-col md:grid max-w-7xl gap-10 px-6 py-8 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-16">
+      {/* KARÁCSONYI FELSŐ AKCIÓS SÁV */}
+
+      <div className="relative z-20 bg-[#873b3b] px-4 py-3 text-center text-sm font-medium text-white">
+        <span aria-hidden="true">✦ </span>
+
+        Karácsonyi ajándékakció –{" "}
+        <strong>15% kedvezmény</strong>
+
+        <span aria-hidden="true"> ✦</span>
+      </div>
+
+      {/* HERO TARTALOM */}
+
+      <div className="relative z-20 mx-auto flex max-w-7xl flex-col gap-10 px-6 py-8 md:grid md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-16">
 
         {/* SZÖVEGES OLDAL */}
 
-        <div className="max-w-xl mb-10 md:mb-0">
+        <div className="mb-10 max-w-xl md:mb-0">
 
-          {/* AKCIÓS SÁV */}
+          {/* KARÁCSONYI FELIRAT */}
 
-          <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#faedec] text-[#d17d58] text-xs font-bold uppercase tracking-wider">
-            🍂 NOVEMBERI akció – 15% kedvezmény az OSZ15 kuponkóddal
-            Egész hónapban!
-          </div>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#873b3b]">
+            Ajándékozz emlékeket karácsonyra!
+          </p>
 
-          {/* EREDETI H1 CÍMSOR */}
+          {/* SEO H1 CÍMSOR */}
 
           <h1
             id="hero-heading"
-            className="animate-hero-text delay-1 text-4xl font-semibold leading-[1.1] tracking-tight text-[#2a211d] md:text-6xl"
+            className="animate-hero-text delay-1 text-4xl font-semibold leading-[1.1] tracking-tight text-[#2a211d] md:text-5xl lg:text-6xl"
           >
-            Egyedi vászonképek saját fotóból és <br /> akciós vászonképek készletről
+            Egyedi vászonképek saját fotóból –
+
+            <span className="block text-[#873b3b]">
+              örök emlék karácsonyra.
+            </span>
           </h1>
 
-          {/* EREDETI LEÍRÁS */}
+          {/* LEÍRÁS */}
 
           <p className="animate-hero-text delay-2 mt-5 max-w-lg text-base leading-relaxed text-[#5e4d45] md:text-lg">
-            Örökítsd meg a legszebb pillanataidat! Készíts prémium vászonképet saját fotódból,
-            vagy válogass lenyűgöző, akciós design vászonképeink közül.
+            Lepd meg szeretteidet személyre szabott, prémium
+            vászonképpel, vagy válogass készleten lévő akciós
+            design vászonképeink közül.
           </p>
 
-          {/* EREDETI GOMBOK ÉS BELSŐ LINKEK */}
+          {/* KARÁCSONYI KUPONKÁRTYA */}
+
+          <div className="mt-6 rounded-2xl border border-[#d9b8a5] bg-[#fff9f4]/95 p-4 shadow-sm sm:p-5">
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+
+              <span className="text-4xl font-black tracking-tight text-[#873b3b]">
+                −15%
+              </span>
+
+              <div>
+                <p className="text-sm font-bold text-[#2a211d]">
+                  Karácsonyi kedvezmény
+                </p>
+
+                <p className="text-xs text-[#5e4d45]">
+                  Használd a kuponkódot a rendelésnél!
+                </p>
+              </div>
+
+            </div>
+
+            {/* KUPONKÓD ÉS MÁSOLÁS */}
+
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+
+              <span className="select-all rounded-lg border border-dashed border-[#b58b75] bg-white px-3 py-2 text-sm font-bold tracking-wider text-[#873b3b]">
+                {CHRISTMAS_COUPON}
+              </span>
+
+              <button
+                type="button"
+                onClick={copyCoupon}
+                className="rounded-lg bg-[#873b3b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#6e2d2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#873b3b]"
+              >
+                {copyStatus === "copied"
+                  ? "✓ Másolva"
+                  : "Kupon másolása"}
+              </button>
+
+            </div>
+
+            {/* MÁSOLÁS VISSZAJELZÉSE */}
+
+            <p
+              role="status"
+              className="mt-2 text-xs text-[#5e4d45]"
+            >
+              {copyStatus === "copied" &&
+                "A kuponkód a vágólapra került."}
+
+              {copyStatus === "error" &&
+                "A másolás nem sikerült. Jelöld ki és másold a kódot kézzel."}
+            </p>
+
+          </div>
+
+          {/* CTA GOMBOK */}
 
           <div className="animate-hero-text delay-3 mt-8 flex flex-wrap gap-4">
 
             <Link
               href="/egyedi-vaszonkep"
-              className="rounded-2xl bg-[#d17d58] px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:bg-[#b06a4a] hover:-translate-y-0.5"
+              className="rounded-2xl bg-[#d17d58] px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#b06a4a]"
             >
               Feltöltöm a képem
             </Link>
@@ -328,7 +419,7 @@ export default function Hero({
 
         </div>
 
-        {/* SWIPER OLDAL */}
+        {/* SWIPER TERMÉKSLIDER */}
 
         {heroProducts.length > 0 && (
 
@@ -343,7 +434,7 @@ export default function Hero({
                     <button
                       type="button"
                       aria-label="Előző vászonkép"
-                      className="hero-prev absolute -left-4 top-1/2 z-30 h-10 w-10 -translate-y-1/2 rounded-full bg-white/90 shadow-md flex items-center justify-center text-xl transition hover:bg-white"
+                      className="hero-prev absolute -left-4 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl shadow-md transition hover:bg-white"
                     >
                       ‹
                     </button>
@@ -351,7 +442,7 @@ export default function Hero({
                     <button
                       type="button"
                       aria-label="Következő vászonkép"
-                      className="hero-next absolute -right-4 top-1/2 z-30 h-10 w-10 -translate-y-1/2 rounded-full bg-white/90 shadow-md flex items-center justify-center text-xl transition hover:bg-white"
+                      className="hero-next absolute -right-4 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl shadow-md transition hover:bg-white"
                     >
                       ›
                     </button>
@@ -417,14 +508,14 @@ export default function Hero({
                         <Link
                           href={`/vaszonkepek/${product.slug}`}
                           aria-label={`${productTitle} megtekintése`}
-                          className="group block flex flex-col outline-none"
+                          className="group flex flex-col outline-none"
                         >
 
-                          <div className="relative flex items-center justify-center px-4 md:px-10 min-h-[400px] md:min-h-[480px]">
+                          <div className="relative flex min-h-[400px] items-center justify-center px-4 md:min-h-[480px] md:px-10">
 
                             {/* INTERAKTÍV 3D GOMB */}
 
-                            <div className="absolute left-6 top-6 z-40 perspective-container">
+                            <div className="perspective-container absolute left-6 top-6 z-40">
 
                               <div
                                 className={`glass-btn-3d transition-all duration-200 ease-out ${
@@ -450,7 +541,7 @@ export default function Hero({
                               >
 
                                 <div
-                                  className="flex items-center justify-center w-full h-full"
+                                  className="flex h-full w-full items-center justify-center"
                                   style={{
                                     transform: "translateZ(30px)",
                                   }}
@@ -460,7 +551,7 @@ export default function Hero({
                                     viewBox="0 0 100 100"
                                     fill="none"
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="w-12 h-12"
+                                    className="h-12 w-12"
                                     aria-hidden="true"
                                   >
 
@@ -514,9 +605,9 @@ export default function Hero({
 
                             </div>
 
-                            {/* EREDETI AKCIÓS ÁRAK */}
+                            {/* AKCIÓS TERMÉKÁRAK */}
 
-                            <div className="absolute bottom-6 right-6 z-20 rounded-xl bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur flex items-center gap-3">
+                            <div className="absolute bottom-6 right-6 z-20 flex items-center gap-3 rounded-xl bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur">
 
                               {originalPrice && (
 
@@ -530,7 +621,7 @@ export default function Hero({
 
                                 {formatPrice(product.price)}{" "}
 
-                                <span className="text-[10px] font-bold text-[#8a7f76] uppercase tracking-tighter">
+                                <span className="text-[10px] font-bold uppercase tracking-tighter text-[#8a7f76]">
                                   -tól
                                 </span>
 
@@ -540,7 +631,7 @@ export default function Hero({
 
                             {/* OPTIMALIZÁLT TERMÉKKÉPEK */}
 
-                            <div className="animate-floating-img relative w-full h-[350px] md:h-[450px]">
+                            <div className="animate-floating-img relative h-[350px] w-full md:h-[450px]">
 
                               <Image
                                 src={product.image}
@@ -555,7 +646,7 @@ export default function Hero({
 
                           </div>
 
-                          {/* EREDETI TERMÉKNÉV ÉS KATEGÓRIA */}
+                          {/* TERMÉKNÉV ÉS KATEGÓRIA */}
 
                           <div className="mt-4 border-l-4 border-[#d17d58] pl-4 transition-all group-hover:pl-6">
 
@@ -563,7 +654,7 @@ export default function Hero({
                               {product.category}
                             </p>
 
-                            <h2 className="mt-1 text-2xl font-bold text-[#2a211d] group-hover:text-[#d17d58] transition-colors">
+                            <h2 className="mt-1 text-2xl font-bold text-[#2a211d] transition-colors group-hover:text-[#d17d58]">
                               {product.name}
                             </h2>
 

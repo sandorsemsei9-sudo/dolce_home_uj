@@ -7,22 +7,45 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
 
 export async function POST(req: Request) {
   try {
-    // Kinyerjük a shippingFee-t is a kérésből
-    const { items, orderId, shippingFee } = await req.json();
+    const { items, orderId, shippingFee, discountAmount = 0 } = await req.json();
 
-    // 1. Termékek átalakítása Stripe formátumra
-    const line_items = items.map((item: any) => {
-      const correctedPrice = Math.round(Number(item.price) * 100);
-      
+    const itemsSubtotal = items.reduce(
+      (sum: number, item: any) => sum + Math.round(Number(item.price)) * (item.quantity || 1),
+      0
+    );
+
+    let remainingDiscount = Math.max(0, Math.round(Number(discountAmount)));
+
+    // 1. Termékek átalakítása Stripe formátumra a kupon arányos levonásával
+    const line_items = items.map((item: any, index: number) => {
+      const qty = item.quantity || 1;
+      const lineTotal = Math.round(Number(item.price)) * qty;
+
+      let lineDiscount = 0;
+      if (remainingDiscount > 0 && itemsSubtotal > 0) {
+        if (index === items.length - 1) {
+          lineDiscount = Math.min(remainingDiscount, lineTotal);
+        } else {
+          lineDiscount = Math.min(
+            remainingDiscount,
+            Math.round((lineTotal / itemsSubtotal) * Number(discountAmount))
+          );
+        }
+        remainingDiscount -= lineDiscount;
+      }
+
+      const discountedUnitPrice = Math.max(0, (lineTotal - lineDiscount) / qty);
+      const correctedPrice = Math.round(discountedUnitPrice * 100);
+
       return {
         price_data: {
           currency: "huf",
           product_data: {
             name: item.name,
           },
-          unit_amount: correctedPrice, 
+          unit_amount: correctedPrice,
         },
-        quantity: item.quantity || 1,
+        quantity: qty,
       };
     });
 
@@ -34,7 +57,7 @@ export async function POST(req: Request) {
           product_data: {
             name: "Szállítási díj",
           },
-          unit_amount: Math.round(shippingFee * 100), // Itt is váltunk fillérre (százas szorzó)
+          unit_amount: Math.round(shippingFee * 100),
         },
         quantity: 1,
       });

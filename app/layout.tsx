@@ -1,5 +1,6 @@
 
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -11,13 +12,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.dolce-home.hu"),
 
- title: {
-  default: "Akciós vászonképek és egyedi vászonképek | Dolce Home",
-  template: "%s | Dolce Home",
-},
+  title: {
+    default: "Akciós vászonképek és egyedi vászonképek | Dolce Home",
+    template: "%s | Dolce Home",
+  },
 
-description:
-  "Prémium akciós vászonképek készletről és egyedi vászonkép készítés saját fotóból. Modern faliképek, magyar gyártás és gyors országos szállítás.",
+  description:
+    "Prémium akciós vászonképek készletről és egyedi vászonkép készítés saját fotóból. Modern faliképek, magyar gyártás és gyors országos szállítás.",
+
   applicationName: "Dolce Home",
   authors: [{ name: "Dolce Home" }],
   creator: "Dolce Home",
@@ -53,6 +55,22 @@ export default function RootLayout({
   return (
     <html lang="hu">
       <body className="antialiased font-sans">
+
+        {/* GOOGLE ADS */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18348332296"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-ads-tag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18348332296');
+          `}
+        </Script>
+
         {children}
       </body>
     </html>
